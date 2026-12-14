@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cats vs Dogs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffc9c4;font-family:'Trebuchet MS','Segoe UI',sans-serif;color:#5b4a46;padding:24px}
+.panel{width:100%;max-width:900px;background:#fff8ee;text-align:center;box-shadow:0 24px 50px #b0605533;overflow:hidden}
+nav{display:flex;justify-content:space-between;padding:18px 30px;font-size:14px}
+h1{font-family:Georgia,serif;font-size:44px;margin:26px 0 8px}
+p{font-size:18px;line-height:1.6;margin:6px 20px}
+.btns{display:flex;justify-content:center;gap:14px;margin:22px}
+button{font:bold 17px 'Trebuchet MS',sans-serif;padding:13px 34px;border-radius:14px;border:2px solid #ff8552;background:#ff8552;color:#fff;cursor:pointer}
+button.alt{background:#fff8ee;color:#ff8552}
+button:hover{transform:translateY(-3px)}
+.score{display:flex;justify-content:center;gap:60px;font-size:30px;font-weight:bold}
+#pets{display:flex;justify-content:center;align-items:flex-end;margin-top:20px;height:130px}
+#pets svg{width:12.5%;max-width:110px;margin:0 -4px}
+#pets svg:hover{animation:hop .5s}
+@keyframes hop{50%{transform:translateY(-14px)}}
+</style>
+</head>
+<body>
+<div class="panel">
+  <nav><span>Home &nbsp; Vote &nbsp; Scores</span><span>Version 2 | Evana Joseph | 2547225</span></nav>
+  <h1>Cats vs Dogs</h1>
+  <p>Two teams of very cute friends.<br>Which side are you on?</p>
+  <div class="btns">
+    <button onclick="vote(0)">Vote Cat</button>
+    <button class="alt" onclick="vote(1)">Vote Dog</button>
+  </div>
+  <div class="score"><span>Cats: <span id="s0">0</span></span><span>Dogs: <span id="s1">0</span></span></div>
+  <p id="lead">No votes yet</p>
+  <div id="pets"></div>
+</div>
+<script>
+var n=[0,0];
+function vote(i){
+  n[i]++;
+  document.getElementById('s'+i).textContent=n[i];
+  document.getElementById('lead').textContent=n[0]==n[1]?"It's a tie!":(n[0]>n[1]?'Cats are winning!':'Dogs are winning!');
+}
+var colors=['#bcd9f2','#ffd0d0','#ffe39a','#ffffff','#e8c9a8','#d9ccf2','#ffd6a8','#cfe8d5'];
+var face='<circle cx="35" cy="68" r="4" fill="#4a3a38"/><circle cx="65" cy="68" r="4" fill="#4a3a38"/><ellipse cx="26" cy="80" rx="7" ry="4" fill="#ff9aa8" opacity=".6"/><ellipse cx="74" cy="80" rx="7" ry="4" fill="#ff9aa8" opacity=".6"/>';
+var html='';
+colors.forEach(function(c,i){
+  var dog=i%2, line=' stroke="#6b5550" stroke-width="2.5"';
+  var body='<path d="M12 130 V65 Q12 32 50 32 Q88 32 88 65 V130" fill="'+c+'"'+line+'/>';
+  var ears=dog
+    ?'<ellipse cx="14" cy="60" rx="11" ry="26" fill="#b98562"'+line+'/><ellipse cx="86" cy="60" rx="11" ry="26" fill="#b98562"'+line+'/>'
+    :'<path d="M17 52 L20 14 L46 33 Z M83 52 L80 14 L54 33 Z" fill="'+c+'"'+line+'/>';
+  var mouth=dog
+    ?'<ellipse cx="50" cy="76" rx="7" ry="5" fill="#4a3a38"/><path d="M44 85 q6 14 12 0 Z" fill="#ff7f96"/>'
+    :'<path d="M42 77 q4 7 8 0 q4 7 8 0" fill="none"'+line+'/>';
+  var h=[130,108,122,112][i%4];
+  html+='<svg viewBox="0 0 100 130" style="height:'+h+'px" preserveAspectRatio="xMidYMax meet">'+(dog?body+ears:ears+body)+face+mouth+'</svg>';
+});
+document.getElementById('pets').innerHTML=html;
+</script>
+</body>
+</html>
